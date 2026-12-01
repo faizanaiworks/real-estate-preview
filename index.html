@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Aurelia Developments — Luxury Real Estate Developer</title>
+<meta name="description" content="Award-winning developer of landmark residential, commercial and hospitality destinations.">
+<meta name="theme-color" content="#070b12">
+<meta property="og:title" content="Aurelia Developments"><meta property="og:type" content="website"><meta property="og:image" content="assets/img/hero-poster.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23070b12'/%3E%3Cpath d='M16 6l9 20h-4l-2-5h-6l-2 5H7z' fill='%23c9a46a'/%3E%3C/svg%3E">
+</head>
+<body>
+<div id="loader"><div class="ld-mark"></div><div class="ld-bar"><i></i></div></div>
+<div id="progress"></div>
+<div id="cursor" aria-hidden="true"><span></span></div>
+
+<header id="header">
+  <a class="logo" href="#top" aria-label="Home"><span class="logo-name" data-t="brand.name"></span><span class="logo-tag" data-t="brand.tagline"></span></a>
+  <nav id="nav" aria-label="Main"></nav>
+  <a class="btn btn-sm magnetic" href="#contact" id="navCta">Enquire</a>
+  <button id="burger" aria-label="Menu" aria-expanded="false"><i></i><i></i></button>
+</header>
+
+<main id="top">
+<!-- HERO -->
+<section class="hero" id="hero">
+  <video id="heroVideo" class="hero-video" muted playsinline autoplay preload="auto" aria-hidden="true"></video>
+  <div class="hero-shade"></div>
+  <canvas id="hero3d" aria-hidden="true"></canvas>
+  <div class="container hero-inner">
+    <p class="eyebrow rv" data-t="hero.eyebrow"></p>
+    <h1 id="heroTitle" class="hero-title"></h1>
+    <p class="hero-text rv" data-t="hero.text" style="--d:.5s"></p>
+    <div class="hero-cta rv" style="--d:.65s"><a class="btn magnetic" id="heroPrimary"></a><a class="btn btn-ghost magnetic" id="heroSecondary"></a></div>
+  </div>
+  <div class="hero-stats container" id="heroStats"></div>
+  <a href="#about" class="scroll-cue" aria-label="Scroll"><span></span></a>
+  <button class="vid-ctl" id="vidCtl" aria-label="Pause video">❚❚</button>
+</section>
+
+<div class="marquee" aria-hidden="true"><div class="marquee-track" id="marquee"></div></div>
+
+<!-- ABOUT -->
+<section id="about" class="section about">
+  <div class="container grid-2">
+    <div class="about-media">
+      <img class="am1 rv-img" id="aboutImg1" alt="Featured development" data-parallax=".06" loading="lazy">
+      <img class="am2 rv-img" id="aboutImg2" alt="Featured development at night" data-parallax="-.08" loading="lazy">
+      <div class="badge-circle"><b data-count="18">0</b><span>Years of<br>Excellence</span></div>
+    </div>
+    <div class="about-copy">
+      <p class="eyebrow rv" data-t="about.eyebrow"></p>
+      <h2 class="h2 rv" data-t="about.title"></h2>
+      <div id="aboutText" class="rv"></div>
+      <ul class="ticks rv" id="aboutPoints"></ul>
+      <a href="#contact" class="btn magnetic rv">Speak to an advisor</a>
+    </div>
+  </div>
+</section>
+
+<!-- PORTFOLIO -->
+<section id="portfolio" class="section portfolio">
+  <div class="container">
+    <div class="sec-head">
+      <div><p class="eyebrow rv">Selected works</p><h2 class="h2 rv">A portfolio that <em>keeps growing</em></h2></div>
+      <div class="pf-tools rv"><div class="chips" id="pfChips"></div></div>
+    </div>
+  </div>
+  <div class="rail-wrap">
+    <div class="rail" id="rail" tabindex="0" aria-label="Projects"></div>
+  </div>
+  <div class="container pf-foot">
+    <div class="rail-prog"><i id="railBar"></i></div>
+    <div class="pf-count"><b id="pfNow">01</b><span> / </span><span id="pfTotal">12</span></div>
+    <div class="pf-arrows"><button id="railPrev" aria-label="Previous">←</button><button id="railNext" aria-label="Next">→</button></div>
+    <button class="btn btn-ghost magnetic" id="openGallery">Explore all projects <span id="pfAll"></span></button>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services" class="section services">
+  <div class="container">
+    <div class="sec-head"><div><p class="eyebrow rv">What we do</p><h2 class="h2 rv">One team. <em>Every discipline.</em></h2></div></div>
+    <div class="cards" id="serviceCards"></div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section id="process" class="section process">
+  <div class="container grid-2 process-grid">
+    <div class="process-intro"><p class="eyebrow rv">How we work</p><h2 class="h2 rv">From first sketch to <em>final handover</em></h2><p class="lead rv">A disciplined four-stage method keeps every project on time, on budget and on brand.</p></div>
+    <div class="timeline" id="timeline"><div class="tl-line"><i id="tlFill"></i></div></div>
+  </div>
+</section>
+
+<!-- AMENITIES -->
+<section class="section amenities" id="amenities">
+  <div class="container">
+    <div class="sec-head center"><div><p class="eyebrow rv">Life at our communities</p><h2 class="h2 rv">Amenities designed for <em>living well</em></h2></div></div>
+    <div class="amen-grid" id="amenGrid"></div>
+  </div>
+</section>
+
+<!-- RESIDENCES -->
+<section id="residences" class="section residences">
+  <div class="container">
+    <div class="sec-head"><div><p class="eyebrow rv">Residences</p><h2 class="h2 rv">Find a layout that <em>fits your life</em></h2></div><div class="chips rv" id="unitTabs"></div></div>
+    <div class="unit-card rv" id="unitCard"></div>
+  </div>
+</section>
+
+<!-- TOUR -->
+<section class="section tour" id="tour">
+  <div class="container">
+    <div class="tour-frame rv" id="tourFrame" role="button" tabindex="0" aria-label="Play video">
+      <img id="tourPoster" alt="" loading="lazy"><div class="tour-play"><span>▶</span></div><p class="tour-cap">Watch the showreel</p>
+    </div>
+  </div>
+</section>
+
+<!-- LOCATION -->
+<section id="location" class="section location">
+  <div class="container grid-2">
+    <div>
+      <p class="eyebrow rv">Location</p><h2 class="h2 rv" data-t="location.title"></h2><p class="lead rv" data-t="location.text"></p>
+      <ul class="dist rv" id="distList"></ul>
+    </div>
+    <div class="map rv"><iframe id="mapFrame" title="Map" loading="lazy" referrerpolicy="no-referrer"></iframe></div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="section testi" id="testimonials">
+  <div class="container narrow">
+    <p class="eyebrow center rv">Client stories</p>
+    <div class="testi-stage" id="testiStage"></div>
+    <div class="testi-dots" id="testiDots"></div>
+  </div>
+</section>
+
+<!-- TEAM -->
+<section class="section team" id="team">
+  <div class="container"><div class="sec-head"><div><p class="eyebrow rv">Leadership</p><h2 class="h2 rv">The people behind <em>the work</em></h2></div></div><div class="team-grid" id="teamGrid"></div></div>
+</section>
+
+<!-- FAQ -->
+<section class="section faq" id="faq">
+  <div class="container grid-2"><div><p class="eyebrow rv">Questions</p><h2 class="h2 rv">Good to know</h2></div><div class="acc" id="faqList"></div></div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="section contact">
+  <div class="container grid-2">
+    <div class="contact-copy">
+      <p class="eyebrow rv">Contact</p><h2 class="h2 rv" data-t="contact.heading"></h2><p class="lead rv" data-t="contact.text"></p>
+      <ul class="contact-list rv" id="contactList"></ul>
+    </div>
+    <form class="form rv" id="leadForm" novalidate>
+      <div class="f-row"><label>Full name<input name="name" required autocomplete="name"></label><label>Phone / WhatsApp<input name="phone" required autocomplete="tel"></label></div>
+      <label>Email<input type="email" name="email" autocomplete="email"></label>
+      <div class="f-row"><label>I'm interested in<select name="interest" id="interestSel"></select></label><label>Budget<select name="budget"><option>Not sure yet</option><option>Under $150k</option><option>$150k – $300k</option><option>$300k – $750k</option><option>$750k +</option></select></label></div>
+      <label>Message<textarea name="message" rows="4"></textarea></label>
+      <input type="text" name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button class="btn magnetic" type="submit">Send enquiry</button>
+      <p class="form-note" id="formNote" role="status"></p>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer class="footer">
+  <div class="container foot-grid">
+    <div><a class="logo" href="#top"><span class="logo-name" data-t="brand.name"></span><span class="logo-tag" data-t="brand.tagline"></span></a><p class="foot-desc" data-t="brand.description"></p></div>
+    <div><h4>Explore</h4><ul id="footNav"></ul></div>
+    <div><h4>Follow</h4><ul id="footSocial"></ul></div>
+  </div>
+  <div class="container foot-bottom"><span id="copy"></span><a href="#top">Back to top ↑</a></div>
+</footer>
+
+<!-- GALLERY OVERLAY -->
+<div class="overlay" id="gallery" aria-hidden="true" role="dialog" aria-label="All projects">
+  <div class="ov-head container"><h3>All projects <small id="gCount"></small></h3>
+    <div class="g-tools"><input id="gSearch" type="search" placeholder="Search projects, locations…" aria-label="Search"><select id="gStatus" aria-label="Status"><option value="">All statuses</option><option>Completed</option><option>Under Construction</option><option>Upcoming</option></select></div>
+    <button class="x" data-close aria-label="Close">✕</button></div>
+  <div class="ov-chips container"><div class="chips" id="gChips"></div></div>
+  <div class="ov-body container"><div class="g-grid" id="gGrid"></div><div class="center"><button class="btn btn-ghost" id="gMore">Load more</button></div></div>
+</div>
+
+<!-- PROJECT LIGHTBOX -->
+<div class="overlay lb" id="lightbox" aria-hidden="true" role="dialog" aria-label="Project details">
+  <button class="x" data-close aria-label="Close">✕</button>
+  <div class="lb-inner">
+    <div class="lb-media"><div class="lb-stage" id="lbStage"></div><button class="lb-nav l" id="lbPrev" aria-label="Previous image">←</button><button class="lb-nav r" id="lbNext" aria-label="Next image">→</button><div class="lb-thumbs" id="lbThumbs"></div></div>
+    <div class="lb-info" id="lbInfo"></div>
+  </div>
+</div>
+
+<!-- VIDEO MODAL -->
+<div class="overlay vm" id="videoModal" aria-hidden="true" role="dialog" aria-label="Video"><button class="x" data-close aria-label="Close">✕</button><video id="modalVideo" controls playsinline></video></div>
+
+<!-- CHATBOT -->
+<button id="chatFab" aria-label="Open chat"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg><i class="ping"></i></button>
+<section id="chat" aria-label="Chat assistant" aria-hidden="true">
+  <header><div class="av" id="chatAv"></div><div><b id="chatName"></b><small id="chatSub"></small></div><button id="chatClose" aria-label="Close chat">✕</button></header>
+  <div id="chatLog" aria-live="polite"></div>
+  <div id="chatChips"></div>
+  <form id="chatForm"><input id="chatInput" placeholder="Type your message…" autocomplete="off" aria-label="Message"><button aria-label="Send">➤</button></form>
+</section>
+
+<script src="data/site.config.js"></script>
+<script src="data/projects.js"></script>
+<script src="assets/js/app.js"></script>
+<script src="assets/js/chatbot.js"></script>
+</body>
+</html>
